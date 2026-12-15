@@ -52,6 +52,29 @@ function removeWelcomeDM() {
     writeFileSync(file, source.replace(before, after));
 }
 
+function brandSettings() {
+    const root = path.resolve("Vencord", "src");
+    const edits: [string, [string, string][]][] = [
+        ["plugins/_core/settings.tsx", [
+            ['title: "Vencord",', 'title: "Nexus",'],
+            ['"Vencord Settings"', '"Nexus Settings"'],
+            ['"Vencord Cloud"', '"Nexus Cloud"'],
+        ]],
+        ["components/settings/tabs/vencord/index.tsx", [
+            ['wrapTab(VencordSettings, "Vencord Settings")', 'wrapTab(VencordSettings, "Nexus Settings")'],
+        ]],
+    ];
+    for (const [relative, replacements] of edits) {
+        const file = path.join(root, relative);
+        let source = readFileSync(file, "utf-8");
+        for (const [before, after] of replacements) {
+            if (!source.includes(before) && !source.includes(after)) throw new Error("Missing settings branding target: " + before);
+            source = source.replaceAll(before, after);
+        }
+        writeFileSync(file, source);
+    }
+}
+
 function copyAndPatch() {
     const root = process.cwd();
     const finalFolder = path.resolve(root, "VencordExtension");
@@ -89,6 +112,7 @@ function copyAndPatch() {
 async function main() {
     try {
         removeWelcomeDM();
+        brandSettings();
         await buildVencord();
         copyAndPatch();
         console.log("🎉 All done.");
