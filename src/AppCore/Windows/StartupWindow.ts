@@ -32,7 +32,7 @@ export class StartupWindow {
             transparent: !classic,
             hasShadow: classic,
             backgroundColor: classic ? "#282b30" : "#00000000",
-            title: "DiscordBotClient",
+            title: "Nexus Bot Client",
             autoHideMenuBar: true,
             webPreferences: {
                 preload: path.join(__dirname, "..", "Preloads", "StartupPreload.js"),
@@ -81,7 +81,7 @@ export class StartupWindow {
                 if (this.window.isDestroyed()) return;
                 dialog.showErrorBox(
                     "Startup failed",
-                    "The startup screen could not be loaded. Please reinstall DiscordBotClient.",
+                    "The startup screen could not be loaded. Please reinstall Nexus Bot Client.",
                 );
                 quit();
             });
@@ -95,7 +95,7 @@ export class StartupWindow {
         this.update({ phase: "loading" });
         clearTimeout(this.timer);
         this.timer = setTimeout(
-            () => this.fail("DBC is taking too long to start. Check your connection and try again."),
+            () => this.fail("Nexus Bot Client is taking too long to start. Check your connection and try again."),
             45000,
         );
     }

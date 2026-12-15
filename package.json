@@ -1,14 +1,14 @@
 {
-  "name": "discord-bot-client",
-  "productName": "DiscordBotClient",
+  "name": "nexus-bot-client",
+  "productName": "Nexus Bot Client",
   "version": "3.10.7",
-  "description": "DiscordBotClient - login into discord with a bot token",
+  "description": "Nexus Bot Client — a separately packaged Discord bot client with built-in Vencord support",
   "author": {
     "name": "aiko-chan-ai",
     "email": "aiko@shiroko.onmicrosoft.com"
   },
   "repository": {
-    "url": "https://github.com/aiko-chan-ai/DiscordBotClient/"
+    "url": "https://github.com/tornadopoopy/NexusBotClient/"
   },
   "license": "GPL-3.0",
   "main": "build/index.js",
@@ -114,8 +114,8 @@
       "!tsconfig.renderer.json",
       "!plans"
     ],
-    "appId": "DiscordBotClient",
-    "productName": "DiscordBotClient",
+    "appId": "com.nexus.botclient",
+    "productName": "Nexus Bot Client",
     "artifactName": "${productName}-${os}-${arch}.${ext}",
     "copyright": "Copyright © 2026 aiko-chan-ai",
     "mac": {
@@ -148,8 +148,8 @@
       ],
       "desktop": {
         "entry": {
-          "Name": "DiscordBotClient",
-          "GenericName": "Internet Messenger",
+          "Name": "Nexus Bot Client",
+          "GenericName": "Discord Bot Client",
           "Type": "Application",
           "Categories": "Network;InstantMessaging;Chat;",
           "Keywords": "discord;bot;vencord;electron;chat;"
@@ -168,7 +168,8 @@
           ]
         }
       ],
-      "icon": "./assets/icon.png"
+      "icon": "./assets/icon.png",
+      "executableName": "NexusBotClient"
     },
     "nsis": {
       "oneClick": false,
@@ -178,8 +179,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "aiko-chan-ai",
-        "repo": "DiscordBotClient"
+        "owner": "tornadopoopy",
+        "repo": "NexusBotClient"
       }
     ],
     "asar": false
