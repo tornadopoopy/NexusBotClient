@@ -55,3 +55,7 @@ body.native .window::before{content:"";position:absolute;z-index:5;top:0;left:0;
 .startup-control{position:absolute;z-index:7;bottom:5%;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #ffffff26;border-radius:5px;background:#08060db3;color:#eadde6;font:11px/16px "Playpen Sans",sans-serif;letter-spacing:normal;opacity:1;-webkit-app-region:no-drag}
 .window:hover .startup-control{opacity:1}.startup-control:hover{background:#241b26;color:#fff}.startup-control kbd{font:inherit;line-height:1;margin-left:0}
 #artwork-credit{left:4%}.skip{right:4%}.closing .startup-control{visibility:hidden}
+
+/* Nexus: retain the startup timeline and controls, but replace character art with an abstract backdrop. */
+.scene{background:radial-gradient(ellipse at 50% 45%,#30204d 0%,#171123 48%,#08060d 85%)}
+.artwork,.line-art,#artwork-credit{visibility:hidden!important}
