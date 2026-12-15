@@ -41,6 +41,17 @@ async function buildVencord() {
     console.log("✅ Vencord build finished.");
 }
 
+// Remove only the synthetic upstream welcome DM from the initial channel list.
+function removeWelcomeDM() {
+    const file = path.resolve("Vencord", "src", "userplugins", "botClient", "utils", "patches.ts");
+    const source = readFileSync(file, "utf-8");
+    const before = "data.private_channels = [defaultPrivateChannel];";
+    const after = "data.private_channels = [];";
+    if (source.includes(after) && !source.includes(before)) return;
+    if (!source.includes(before)) throw new Error("Cannot locate upstream welcome DM initialization.");
+    writeFileSync(file, source.replace(before, after));
+}
+
 function copyAndPatch() {
     const root = process.cwd();
     const finalFolder = path.resolve(root, "VencordExtension");
@@ -77,6 +88,7 @@ function copyAndPatch() {
 
 async function main() {
     try {
+        removeWelcomeDM();
         await buildVencord();
         copyAndPatch();
         console.log("🎉 All done.");
