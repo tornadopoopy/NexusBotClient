@@ -18,7 +18,6 @@ export default class Util {
         guildId: string | null = null,
         injectUserBio: string | null = null,
     ) {
-        const fakeBio = "<a:shiggy:1162436090775470160> Based on the cutest Discord client mod :3";
         const flags = new UserFlagsBitField(userData.flags);
         const badges: object[] = [];
         flags.toArray().map(element => {
@@ -58,9 +57,6 @@ export default class Util {
 			badges.push(UserBadges.PREMIUM_TENURE(60));
 		}
 		*/
-        if (!injectUserBio && GlobalConfig.config.generate_fake_profile) {
-            injectUserBio = fakeBio;
-        }
         let guildMemberProfileBio = null;
         if (guildMember && "bio" in guildMember && guildMember.bio) {
             guildMemberProfileBio = guildMember.bio;
